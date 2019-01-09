@@ -16,6 +16,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - Manipulating Rooms
    - User Variables
    - Messaging
+   - Executing Custom Client Actions
 3) **SQL Authentication**
    - Set-Up
    - Using Custom Account Info
