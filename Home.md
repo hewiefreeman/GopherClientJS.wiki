@@ -8,9 +8,9 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 
 ## Table of Contents
 
-1) **Getting Started**
-   - Set-Up
-   - Connecting to the server
+1) [**Getting Started**](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started)
+   - [Set-Up](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started#set-up)
+   - [Connecting to the server](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started#connecting-to-the-server)
 2) **Client Actions**
    - Login & Logout
    - Manipulating Rooms
