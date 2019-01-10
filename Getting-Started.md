@@ -1,6 +1,6 @@
 ## Set-Up
 
-> **Disclaimer**: I do not have experience using Node or React, so the only method of installation listed here will be embedding the script to an HTML document. If you have experience using Node, React, or any other JavaScript libraries, contributions to the Wiki (and installation/manifest files for the given JS library you use) are greatly appreciated and will help a lot of people!
+> **Disclaimer**: I do not have experience using Node or React, so the only method of installation listed for now will be embedding the script to an HTML document. If you have experience using Node, React, or any other JavaScript libraries, contributions to the Wiki (and installation/manifest files for the given JS library you use) are greatly appreciated and will help a lot of people!
 
 ### Embed to HTML document
 If you haven't done so already, download the `gopher-client.js` script from the project's `src` folder. If you wish to use the voice chat features, you will need to download the `gopher-voice.js` script as well. Optionally, you can use the minified scripts from the project's `src/min` folder.
