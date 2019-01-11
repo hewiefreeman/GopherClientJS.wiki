@@ -17,11 +17,11 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - `chatMessage()`: Sends a chat message to the client User's current room
   - `privateMessage()`: Sends a private message from the client User to another User
   - `requestFriend()`: Sends a friend request from the client User to another User
-  - `acceptFriend()`: 
-  - `declineFriend()`:
-  - `removeFriend()`:
-  - `changeStatus()`:
-  - `setUserVariable()`:
-  - `setUserVariables()`:
-  - `getUserVariable()`:
-  - `customClientAction()`:
+  - `acceptFriend()`: Accepts a friend request to the client User from another User
+  - `declineFriend()`: Declines a friend request to the client User from another User
+  - `removeFriend()`: Removes a friend from the client User's friend list
+  - `changeStatus()`: Changes the client User's status and sends update to their friends
+  - `setUserVariable()`: Sets a single client User's variable
+  - `setUserVariables()`: Sets multiple client User's variables
+  - `getUserVariable()`: Gets a single client User's variable (API retrieves from RAM, **not** server)
+  - `customClientAction()`: Executes a custom client action on the server
