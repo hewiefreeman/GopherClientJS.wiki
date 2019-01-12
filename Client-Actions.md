@@ -29,5 +29,64 @@ The `gopherClient.connect()` function is one of many actions the client can send
 ## Login & Logout
 Logging the client in and out is easy. Just use the `gopherClient.login()` and `gopherClient.logout()` functions:
 
-    gopherClient.login("name", "", false, false);
+    gopherClient.login("My Name", "", false, false, null);
     gopherClient.logout();
+
+The `login()` function takes in 5 parameters: `userName` string, `password` string, `rememberMe` boolean, `isGuest` boolean, and `customCols` object. The `userName` parameter accepts a string that logs the client in under that name, and the fourth parameter `isGuest` logs the user in as a guest. The `password`, `rememberMe`, and `customCols` are used with the SQL features.
+
+`logout()` takes no parameters and immediately logs the client out from their current User.
+
+### Login & Logout Event Listeners
+When the server is done logging the client in or out, it sends back a response with either a success message or error. You can capture the error and success messages with the `events.login` and `events.logout` listeners:
+
+    gopherClient.addEventListener(gopherClient.events.login, onLogin);
+    gopherClient.addEventListener(gopherClient.events.logout, onLogout);
+    
+    function onLogin(userName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Logged in as: "+userName);
+        }
+    }
+    
+    function onLogout(success, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("You have been logged out");
+        }
+    }
+
+If one of these event listeners has an `error` that is not null, an error occurred while logging in or out. `error` is an object with `id` being an integer representing an [error ID](https://github.com/hewiefreeman/GopherGameServer/blob/master/helpers/errors.go#L10), and `m` being a string with a message about what went wrong.
+
+## Manipulating Rooms
+
+### Joining and Leaving
+To join a room the client must be logged in, a room to join must exist on the server, and if the room is private, the client User needs to be on the invite list. You can use the `joinRoom()` and `leaveRoom()` functions:
+
+    gopherClient.joinRoom("roomName");
+    gopherClient.leaveRoom();
+
+The `joinRoom()` function takes one parameter, being the name of the room the client wishes to join. `leaveRoom()` will immediately remove the client from their current room.
+
+Similar to logging in and out, you can make event listeners for joining and leaving rooms with the `events.joined` and `events.left` listeners:
+
+    gopherClient.addEventListener(gopherClient.events.joined, joinedRoom)
+    gopherClient.addEventListener(gopherClient.events.left, leftRoom)
+    
+    function joinedRoom(roomName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Joined '"+roomName+"'");
+        }
+    }
+    
+    function leftRoom(roomName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Left '"+roomName+"'");
+        }
+    }
