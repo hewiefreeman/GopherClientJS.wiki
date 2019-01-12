@@ -190,7 +190,7 @@ Similarly, when the client receives an invite to a room, you can catch it with a
     }
 
 ## User Variables
-When a client is logged in as a User, they can set/change their own User variables with `setUserVariable()` for one, and `setUserVariables()` for more than one:
+When a client is logged in as a User, they can set/change their own User variables with `setUserVariable()` for one at a time, and `setUserVariables()` for more than one at a time:
 
     gopherClient.setUserVariable("y", 50.4);
     gopherClient.setUserVariables({x: 30, z: 27.43});
@@ -201,3 +201,38 @@ If the value gets set on the server without error, the client API will receive t
 
     var myUserVar = gopherClient.getUserVariable("x");
 
+## Messaging
+
+### Chat
+When a client is logged in as a User and in a room, they can send a chat message to all other Users in the room with the `chatMessage()` function:
+
+    gopherClient.chatMessage("Hello world!");
+
+> **Note**: The parameter passed to chat message can be of type `String`, `Object`, or `Array`, and will be received by all Users in the room in the same fashion.
+
+The client API for all Users (including the sending User) will then receive the message that you can catch with the `events.chatMessage` listener:
+
+    gopherClient.addEventListener(gopherClient.events.chatMessage, gotChatMessage);
+    
+    function gotChatMessage(userName, message){
+        console.log("'"+userName+"': "+message);
+    }
+
+### Private
+A client who is logged in as a User can send a private message to another User at any time with the `privateMessage()` function:
+
+    gopherClient.privateMessage("bob", "Yo!");
+
+This send a message to the User named "bob" with the message "Yo!". The sending client will also receive the message from the server after being successfully sent.
+
+> **Note**: The message can be of type `String`, `Object`, or `Array`, and will be received by the User in the same fashion.
+
+When a client User receives a private message, it can be captured with the `events.privateMessage` listener:
+
+    gopherClient.addEventListener(gopherClient.events.privateMessage, gotPrivateMessage);
+    
+    function gotPrivateMessage(from, to, message){
+        console.log("'"+from+"' sent a message to '"+to+"': "+message);
+    }
+
+## Executing Custom Client Actions
