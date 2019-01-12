@@ -1,4 +1,4 @@
-The `gopherClient.connect()` function is one of many actions the client can send to the server. Here, I will list all client actions linked to the section that describes it's usage:
+The `gopherClient.connect()` function is one of many actions the client can send to the server. Here, I will list all `gopherClient` actions linked to the section that describes it's usage:
 
   - [`connect()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started#connecting-to-the-server): Connects the client to the server
   - [`disconnect()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started#connecting-to-the-server): Disconnects the client from the server
@@ -25,6 +25,18 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - `setUserVariables()`: Sets multiple client User's variables
   - `getUserVariable()`: Gets a single client User's variable (API retrieves from RAM, **not** server)
   - `customClientAction()`: Executes a custom client action on the server
+
+There are also a few more `gopherClient` information helper functions that will come in handy:
+
+  - `isConnected()`: Returns true if the client is connected to the server
+  - `isLoggedIn()`: Returns true if the client is logged in as a User
+  - `isGuest()`: Returns true if the client is logged in as a guest User
+  - `getUserName()`: Returns the client's current User name as a string
+  - `getRoom()`: Returns the client User's current room's name as a string
+  - `getFriends()`: Returns an object of friend objects (Ex: `{"bob": {name: "bob", requestStatus: 0, status: 0}, ...}`)
+  - `getStatus()`: Returns the client User's status as a status ID integer
+  - `statusName(statusID)`: Returns the name of a status by it's `statusID` integer
+  - `voiceSupport()`: Returns true if the client's browser supports the voice chat features
 
 ## Login & Logout
 Logging the client in and out is easy. Just use the `gopherClient.login()` and `gopherClient.logout()` functions:
@@ -143,8 +155,8 @@ You can set event listeners for when the room is either created or deleted with 
 ### Sending, revoking, and receiving invitations
 Clients can only send and revoke invites for the room they are currently in. Clients must also be the owner of the room to send and revoke invitations to it. With that in mind, you can send/revoke invitations with the `sendInvite()` and `revokeInvite()` functions:
 
-    sendInvite("name");
-    revokeInvite("name");
+    gopherClient.sendInvite("name");
+    gopherClient.revokeInvite("name");
 
 Both functions accept one parameter: a string which is the name of the User the client wishes to send an invite to, or revoke the invite from.
 
@@ -176,4 +188,16 @@ Similarly, when the client receives an invite to a room, you can catch it with a
     function receivedInvite(userName, roomName){
         console.log("Invite from '"+userName+"' to the room '"+roomName+"'");
     }
+
+## User Variables
+When a client is logged in as a User, they can set/change their own User variables with `setUserVariable()` for one, and `setUserVariables()` for more than one:
+
+    gopherClient.setUserVariable("y", 50.4);
+    gopherClient.setUserVariables({x: 30, z: 27.43});
+
+`setUserVariable()` accepts a variable name and value, and `setUserVariables()` accepts an object with as many values as you wish to set.
+
+If the value gets set on the server without error, the client API will receive the value(s) back from the server and stored locally in RAM. This is where the `getUserVariable()` function gets it's values from, **not** the server. You can use `getUserVariable()` to get successfully set variables:
+
+    var myUserVar = gopherClient.getUserVariable("x");
 
