@@ -38,6 +38,7 @@ The Gopher client API is exposed with the global variable `gopherClient`. The `g
 
 The `gopherClient.connect()` function takes three parameters: `ip` (string), `port` (integer), and `ssl` (boolean). `ip` is the IP address of the Gopher Server currently running, `port` is the port that the Gopher server is currently running on, and `ssl` is a boolean that connects to the server with TLS if Gopher has TLS enabled in the [core server settings](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (enabling example is [in this section](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#set-up) of the server wiki).
 
+### Connect/Disconnect Event Listeners
 You can make event listeners for when the API connects and disconnects from the server with the `events.connected` and `events.disconnected` listeners:
 
     function init(e){
@@ -56,4 +57,3 @@ You can make event listeners for when the API connects and disconnects from the 
     function disconnected(){
         console.log("Disconnected from server");
     }
-
