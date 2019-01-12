@@ -10,8 +10,8 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - `deleteAccount()`: Deletes a User account
   - [`joinRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#joining-and-leaving): Makes the client User join an existing room
   - [`leaveRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#joining-and-leaving): Makes the client User leave their current room
-  - `createRoom()`: Creates a room
-  - `deleteRoom()`: Deletes a room created by the client User
+  - [`createRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Creates a room
+  - [`deleteRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Deletes a room created by the client User
   - `sendInvite()`: Sends an invite to another User to the client's private room
   - `revokeInvite()`: Revokes a previously sent invite to the client's private room
   - `chatMessage()`: Sends a chat message to the client User's current room
@@ -60,7 +60,7 @@ When the server is done logging the client in or out, it sends back a response w
 
 If one of these event listeners has an `error` that is not null, an error occurred while logging in or out. `error` is an object with `id` being an integer representing an [error ID](https://github.com/hewiefreeman/GopherGameServer/blob/master/helpers/errors.go#L10), and `m` being a string with a message about what went wrong.
 
-## Manipulating Rooms
+## Rooms
 
 ### Joining and Leaving
 To join a room the client must be logged in, a room to join must exist on the server, and if the room is private, the client User needs to be on the invite list. You can use the `joinRoom()` and `leaveRoom()` functions:
@@ -72,8 +72,8 @@ The `joinRoom()` function takes one parameter, being the name of the room the cl
 
 Similar to logging in and out, you can make event listeners for joining and leaving rooms with the `events.joined` and `events.left` listeners:
 
-    gopherClient.addEventListener(gopherClient.events.joined, joinedRoom)
-    gopherClient.addEventListener(gopherClient.events.left, leftRoom)
+    gopherClient.addEventListener(gopherClient.events.joined, joinedRoom);
+    gopherClient.addEventListener(gopherClient.events.left, leftRoom);
     
     function joinedRoom(roomName, error){
         if(error != null){
@@ -91,6 +91,21 @@ Similar to logging in and out, you can make event listeners for joining and leav
         }
     }
 
+Similarly, if the client is in a room with [`BroadcastUserEnter`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) or [`BroadcastUserLeave`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) enabled, they will receive an `events.userJoined` or `events.userLeft` event that you can capture when another User enters/leaves the current room:
+
+    gopherClient.addEventListener(gopherClient.events.userJoined, userJoinedRoom);
+    gopherClient.addEventListener(gopherClient.events.userLeft, userLeftRoom);
+    
+    function userJoinedRoom(userName, isGuest){
+        console.log("'"+userName+"' has joined the room");
+    }
+    
+    function userLeftRoom(userName){
+        console.log("'"+userName+"' has left the room");
+    }
+
+`userName` is a string which is the name of the entering/leaving User, and `isGuest` is a boolean that's true if the User entering the room is a guest.
+
 ### Creating and Deleting
 To create and delete rooms, a client must be logged in, and the [server's rules](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (`UserRoomControl` - and don't forget [RoomType rules](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-types)) must allow it. With that in mind, you can use the `createRoom()` and `deleteRoom()` functions:
 
@@ -105,8 +120,8 @@ To create and delete rooms, a client must be logged in, and the [server's rules]
 
 You can set event listeners for when the room is either created or deleted with the `events.roomCreate` and `events.roomDelete` listeners:
 
-    gopherClient.addEventListener(gopherClient.events.roomCreate, createdRoom)
-    gopherClient.addEventListener(gopherClient.events.roomDelete, deletedRoom)
+    gopherClient.addEventListener(gopherClient.events.roomCreate, createdRoom);
+    gopherClient.addEventListener(gopherClient.events.roomDelete, deletedRoom);
     
     function createdRoom(roomName, error){
         if(error != null){
@@ -124,3 +139,39 @@ You can set event listeners for when the room is either created or deleted with 
         }
     }
 
+### Sending and Revoking Invitations
+Clients can only send and revoke invites for the room they are currently in. Clients must also be the owner of the room to send and revoke invitations to it. With that in mind, you can send/revoke invitations with the `sendInvite()` and `revokeInvite()` functions:
+
+    sendInvite("name");
+    revokeInvite("name");
+
+Both functions accept one parameter: a string which is the name of the User the client wishes to send an invite to, or revoke the invite from.
+
+You can set event listeners for when the client sends/revokes an invitation with the `events.invited` and `events.inviteRevoked` listeners:
+
+    gopherClient.addEventListener(gopherClient.events.invited, invited);
+    gopherClient.addEventListener(gopherClient.events.inviteRevoked, revokedInvite);
+    
+    function invited(success, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Invite was sent");
+        }
+    }
+    
+    function revokedInvite(success, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Invite revoked");
+        }
+    }
+
+Similarly, when the client receives an invite to a room, you can catch it with a `events.inviteReceived` listener:
+
+    gopherClient.addEventListener(gopherClient.events.inviteReceived, receivedInvite);
+    
+    function receivedInvite(userName, roomName){
+        console.log("Invite from '"+userName+"' to the room '"+roomName+"'");
+    }
