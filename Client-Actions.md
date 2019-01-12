@@ -12,8 +12,8 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - [`leaveRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#joining-and-leaving): Makes the client User leave their current room
   - [`createRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Creates a room
   - [`deleteRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Deletes a room created by the client User
-  - `sendInvite()`: Sends an invite to another User to the client's private room
-  - `revokeInvite()`: Revokes a previously sent invite to the client's private room
+  - [`sendInvite()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#sending-revoking-and-receiving-invitations): Sends an invite to another User to the client's private room
+  - [`revokeInvite()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#sending-revoking-and-receiving-invitations): Revokes a previously sent invite to the client's private room
   - `chatMessage()`: Sends a chat message to the client User's current room
   - `privateMessage()`: Sends a private message from the client User to another User
   - `requestFriend()`: Sends a friend request from the client User to another User
