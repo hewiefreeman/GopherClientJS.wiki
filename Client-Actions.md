@@ -25,3 +25,9 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - `setUserVariables()`: Sets multiple client User's variables
   - `getUserVariable()`: Gets a single client User's variable (API retrieves from RAM, **not** server)
   - `customClientAction()`: Executes a custom client action on the server
+
+## Login & Logout
+Logging the client in and out is easy. Just use the `gopherClient.login()` and `gopherClient.logout()` functions:
+
+    gopherClient.login("name", "", false, false);
+    gopherClient.logout();
