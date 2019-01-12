@@ -18,7 +18,8 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - Messaging
    - Executing Custom Client Actions
 3) **SQL Authentication**
-   - Set-Up
+   - Creating accounts
+   - Login
    - Using Custom Account Info
    - Auto-Login (Remember Me)
    - Friending
