@@ -92,4 +92,35 @@ Similar to logging in and out, you can make event listeners for joining and leav
     }
 
 ### Creating and Deleting
-To create and delete rooms, a client must be logged in, and the [server's rules](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (`UserRoomControl` - and don't forget [RoomType rules](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-types)) must allow it.
+To create and delete rooms, a client must be logged in, and the [server's rules](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (`UserRoomControl` - and don't forget [RoomType rules](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-types)) must allow it. With that in mind, you can use the `createRoom()` and `deleteRoom()` functions:
+
+    gopherClient.createRoom("name", "type", true, 0);
+    gopherClient.deleteRoom("name");
+
+`createRoom()` takes four parameters: `roomName` string, `roomType` string, `isPrivate` boolean, and `maxUsers` integer. `roomName` is the name of the room to create, `roomType` is the type of room to create, `isPrivate` makes the room private when true, and `maxUsers` is a number representing the maximum amount of users that can join.
+
+`deleteRoom()` only needs one parameter `roomName` (string), which is the name of the room to delete
+
+> *Note*: A client must be the owner of a room in order to delete it or send/revoke invitations
+
+You can set event listeners for when the room is either created or deleted with the `events.roomCreate` and `events.roomDelete` listeners:
+
+    gopherClient.addEventListener(gopherClient.events.roomCreate, createdRoom)
+    gopherClient.addEventListener(gopherClient.events.roomDelete, deletedRoom)
+    
+    function createdRoom(roomName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Created room '"+roomName+"'");
+        }
+    }
+    
+    function deletedRoom(roomName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Deleted room '"+roomName+"'");
+        }
+    }
+
