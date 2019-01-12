@@ -62,7 +62,7 @@ If one of these event listeners has an `error` that is not null, an error occurr
 
 ## Rooms
 
-### Joining and Leaving
+### Joining and leaving
 To join a room the client must be logged in, a room to join must exist on the server, and if the room is private, the client User needs to be on the invite list. You can use the `joinRoom()` and `leaveRoom()` functions:
 
     gopherClient.joinRoom("roomName");
@@ -91,7 +91,8 @@ Similar to logging in and out, you can make event listeners for joining and leav
         }
     }
 
-Similarly, if the client is in a room with [`BroadcastUserEnter`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) or [`BroadcastUserLeave`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) enabled, they will receive an `events.userJoined` or `events.userLeft` event that you can capture when another User enters/leaves the current room:
+### Another User joins or leaves
+Similarly, if the client is in a room with [`BroadcastUserEnter`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) or [`BroadcastUserLeave`](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-broadcasts) enabled, they will receive an `events.userJoined` or `events.userLeft` event that you can capture when another User enters/leaves their current room:
 
     gopherClient.addEventListener(gopherClient.events.userJoined, userJoinedRoom);
     gopherClient.addEventListener(gopherClient.events.userLeft, userLeftRoom);
@@ -106,7 +107,7 @@ Similarly, if the client is in a room with [`BroadcastUserEnter`](https://github
 
 `userName` is a string which is the name of the entering/leaving User, and `isGuest` is a boolean that's true if the User entering the room is a guest.
 
-### Creating and Deleting
+### Creating and deleting
 To create and delete rooms, a client must be logged in, and the [server's rules](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (`UserRoomControl` - and don't forget [RoomType rules](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-types)) must allow it. With that in mind, you can use the `createRoom()` and `deleteRoom()` functions:
 
     gopherClient.createRoom("name", "type", true, 0);
@@ -139,7 +140,7 @@ You can set event listeners for when the room is either created or deleted with 
         }
     }
 
-### Sending and Revoking Invitations
+### Sending, revoking, and receiving invitations
 Clients can only send and revoke invites for the room they are currently in. Clients must also be the owner of the room to send and revoke invitations to it. With that in mind, you can send/revoke invitations with the `sendInvite()` and `revokeInvite()` functions:
 
     sendInvite("name");
@@ -175,3 +176,4 @@ Similarly, when the client receives an invite to a room, you can catch it with a
     function receivedInvite(userName, roomName){
         console.log("Invite from '"+userName+"' to the room '"+roomName+"'");
     }
+
