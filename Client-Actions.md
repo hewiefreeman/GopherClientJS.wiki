@@ -90,3 +90,6 @@ Similar to logging in and out, you can make event listeners for joining and leav
             console.log("Left '"+roomName+"'");
         }
     }
+
+### Creating and Deleting
+To create and delete rooms, a client must be logged in, and the [server's rules](https://godoc.org/github.com/hewiefreeman/GopherGameServer#ServerSettings) (`UserRoomControl` - and don't forget [RoomType rules](https://github.com/hewiefreeman/GopherGameServer/wiki/Rooms#room-types)) must allow it.
