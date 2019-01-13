@@ -62,5 +62,5 @@ If you have a [custom account info column set as the login column](https://githu
 
     gopherClient.login("client@example.com", "password", false, false, null);
 
-The server will look for the account associated with the email "client@example.com" on the `email` custom account info column, and log the user "bob" in (assuming they supplied the right password).
+The server will look for the account associated with the email "`client@example.com`" on the `email` custom account info column, and log the user "bob" in (assuming they supplied the right password).
 
