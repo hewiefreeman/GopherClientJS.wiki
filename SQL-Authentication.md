@@ -49,7 +49,7 @@ A client cannot login with SQL features enabled on the server unless they have a
 
     gopherClient.login("bob", "password", false, false, null);
 
-This will log the client in under the User name "bob", using the password "password". The last parameter are the [custom account info columns](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#custom-account-info) you wish to be set when logging a client in. The last (custom account info columns) parameter must be an object where the keys are the names of **existing** columns, and the values are optional information to use in your [server callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#server-callbacks). For example:
+This will log the client in under the User name "bob", using the password "password". The last parameter are the [custom account info columns](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#custom-account-info) you wish to be sent to the server when logging a client in. The last (custom account info columns) parameter must be an object where the keys are the names of **existing** columns, and the values are optional information to use in your [server callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#server-callbacks). For example:
 
     gopherClient.login("bob", "password", false, false, {email: "client@example.com"});
 
@@ -63,4 +63,48 @@ If you have a [custom account info column set as the login column](https://githu
     gopherClient.login("client@example.com", "password", false, false, null);
 
 The server will look for the account associated with the email "`client@example.com`" on the `email` custom account info column, and log the user "bob" in (assuming they supplied the right password).
+
+## Changing Passwords
+To change their password, a client must be logged into their account and supply at least a new and the correct old password. This can be done with the `changePassword()` function:
+
+    gopherClient.changePassword("old", "new", null);
+
+This changes the client account's password from "old" to "new". The last parameter are the [custom account info columns](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#custom-account-info) you wish to be sent to the server when changing a password. The last (custom account info columns) parameter must be an object where the keys are the names of **existing** columns, and the values are optional information to use in your [server callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#server-callbacks). For example:
+
+    gopherClient.changePassword("old", "new", {email: "client@example.com"});
+
+Your password change server callback will now receive a map[string]interface{} that looks like: `{email: "client@example.com"}`. It will also get the info stored on the database in the `email` column, so you can, for instance, compare the two emails to check if the client also supplied the correct email address for the account.
+
+To check for a successful password change and catch any errors, just use the `events.passwordChange` event listener:
+
+    gopherClient.addEventListener(gopherClient.events.passwordChange, changedPassword);
+    
+    function changedPassword(success, error){
+        if(!success){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Successfully changed password.");
+        }
+    }
+
+## Changing Custom Account Info
+To change data in a custom account info column, a client must be logged into their account and supply at least the data to change, and the correct password for the account. This can be done with the `changeAccountInfo()` function:
+
+    gopherClient.changeAccountInfo("password", {email: "newEmail@example.com"});
+
+This checks the current account's password against "password" and changes the client account's `email` column to "`newEmail@example.com`". The second parameter are the [custom account info columns](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#custom-account-info) you wish to change. This must be an object where the keys are the names of **existing** columns, and the values are optional information to use in your [server callbacks](https://github.com/hewiefreeman/GopherGameServer/wiki/Getting-Started#server-callbacks).
+
+Your account info change server callback will now receive a map[string]interface{} that looks like: `{email: "newEmail@example.com"}`. It will also get the info stored on the database in the `email` column, so you can, for instance, compare the two emails to check if the client didn't supply the same email again.
+
+To check for a successful info change and catch any errors, just use the `events.accountInfoChange` event listener:
+
+    gopherClient.addEventListener(gopherClient.events.accountInfoChange, changedAccountInfo);
+    
+    function changedAccountInfo(success, error){
+        if(!success){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Successfully changed account info.");
+        }
+    }
 
