@@ -63,7 +63,7 @@ When the server is done logging the client in or out, it sends back a response w
     }
     
     function onLogout(success, error){
-        if(error != null){
+        if(!success){
             console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
         }else{
             console.log("You have been logged out");
@@ -166,7 +166,7 @@ You can set event listeners for when the client sends/revokes an invitation with
     gopherClient.addEventListener(gopherClient.events.inviteRevoked, revokedInvite);
     
     function invited(success, error){
-        if(error != null){
+        if(!success){
             console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
         }else{
             console.log("Invite was sent");
@@ -174,7 +174,7 @@ You can set event listeners for when the client sends/revokes an invitation with
     }
     
     function revokedInvite(success, error){
-        if(error != null){
+        if(!success){
             console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
         }else{
             console.log("Invite revoked");
