@@ -88,7 +88,7 @@ To check for a successful password change and catch any errors, just use the `ev
     }
 
 ## Changing Custom Account Info
-To change data in a custom account info column, a client must be logged into their account and supply at least the data to change, and the correct password for the account. This can be done with the `changeAccountInfo()` function:
+To change data in a custom account info column, a client must be logged into their account and supply at least the column data to change, and the correct password for the account. This can be done with the `changeAccountInfo()` function:
 
     gopherClient.changeAccountInfo("password", {email: "newEmail@example.com"});
 
@@ -108,3 +108,5 @@ To check for a successful info change and catch any errors, just use the `events
         }
     }
 
+## Auto-Login (Remember Me)
+Before testing and this feature, you must enable the required [core server settings]
