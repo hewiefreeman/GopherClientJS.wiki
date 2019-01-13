@@ -132,3 +132,5 @@ Before you can use this feature, you must enable the [required core server setti
 With the "remember me" server settings enabled, `events.autologInit` will always get triggered directly after a successful connection to the server. If the client has not logged in on a previous session, `events.autologNoFile` will get triggered, and the client should be allowed to log in normally. Then on subsequent visits after logging in with "remember me" enabled, the client automatically logs in, triggering the `events.login` listener. Otherwise, if the auto-log errored for some reason, the `events.autologFailed` will trigger.
 
 > **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
+
+## Friending
