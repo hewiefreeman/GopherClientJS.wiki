@@ -17,9 +17,11 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [User Variables](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables)
    - [Messaging](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#messaging)
    - [Executing Custom Client Actions](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#executing-custom-client-actions)
-3) **SQL Authentication**
-   - Creating accounts
-   - Login
-   - Using Custom Account Info
+3) [**SQL Authentication**](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication)
+   - [Creating accounts](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#creating-accounts)
+   - [Deleting Accounts](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#deleting-accounts)
+   - [Login](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#login)
+   - Changing Passwords
+   - Changing Custom Account Info
    - Auto-Login (Remember Me)
    - Friending
