@@ -4,8 +4,6 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
 
 # Usage
 
- **[UNDER CONSTRUCTION]**
-
 ## Table of Contents
 
 1) [**Getting Started**](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started)
@@ -21,7 +19,7 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [Creating accounts](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#creating-accounts)
    - [Deleting Accounts](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#deleting-accounts)
    - [Login](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#login)
-   - Changing Passwords
-   - Changing Custom Account Info
-   - Auto-Login (Remember Me)
-   - Friending
+   - [Changing Passwords](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#changing-passwords)
+   - [Changing Custom Account Info](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#changing-custom-account-info)
+   - [Auto-Login (Remember Me)](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#auto-login-remember-me)
+   - [Friending](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#friending)
