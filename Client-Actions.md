@@ -14,17 +14,17 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - [`deleteRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Deletes a room created by the client User
   - [`sendInvite()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#sending-revoking-and-receiving-invitations): Sends an invite to another User to the client's private room
   - [`revokeInvite()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#sending-revoking-and-receiving-invitations): Revokes a previously sent invite to the client's private room
-  - `chatMessage()`: Sends a chat message to the client User's current room
-  - `privateMessage()`: Sends a private message from the client User to another User
+  - [`chatMessage()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#chat): Sends a chat message to the client User's current room
+  - [`privateMessage()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#private): Sends a private message from the client User to another User
   - `requestFriend()`: Sends a friend request from the client User to another User
   - `acceptFriend()`: Accepts a friend request to the client User from another User
   - `declineFriend()`: Declines a friend request to the client User from another User
   - `removeFriend()`: Removes a friend from the client User's friend list
   - `changeStatus()`: Changes the client User's status and sends update to their friends
-  - `setUserVariable()`: Sets a single client User's variable
-  - `setUserVariables()`: Sets multiple client User's variables
-  - `getUserVariable()`: Gets a single client User's variable (API retrieves from RAM, **not** server)
-  - `customClientAction()`: Executes a custom client action on the server
+  - [`setUserVariable()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Sets a single client User's variable
+  - [`setUserVariables()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Sets multiple client User's variables
+  - [`getUserVariable()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Gets a single client User's variable (API retrieves from RAM, **not** server)
+  - [`customClientAction()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#executing-custom-client-actions): Executes a custom client action on the server
 
 There are also a few more `gopherClient` information helper functions that will come in handy:
 
@@ -236,3 +236,18 @@ When a client User receives a private message, it can be captured with the `even
     }
 
 ## Executing Custom Client Actions
+You can execute a [custom client action](https://github.com/hewiefreeman/GopherGameServer/wiki/Custom-Client-Actions) with the `customClientAction()` function:
+
+    gopherClient.customClientAction("customAction", "some data");
+
+`customClientAction()` accepts the name of the action, and data to pass to the action. The data can be of type `null`, `Boolean`, `Number`, `String`, `Object`, or `Array`.
+
+When a custom client action sends a response back from the server, you can catch it with the `events.customAction` listener:
+
+    gopherClient.addEventListener(gopherClient.events.customAction, customActionResponse);
+    
+    function customActionResponse(responseData, actionName, error){
+        // ...
+    }
+
+`responseData` is the data the custom client action sent back, and `actionName` is the name of the action that sent the data. `error` is `null` unless there was an error taking action, in which case `responseData` would then be `null`.
