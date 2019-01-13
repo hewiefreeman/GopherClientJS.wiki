@@ -1,0 +1,1 @@
+Before starting with this section, make sure you've [properly set up the server](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#set-up) and have a TLS/SSL connection established to the server when connecting clients.
