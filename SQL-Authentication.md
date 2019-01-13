@@ -109,4 +109,26 @@ To check for a successful info change and catch any errors, just use the `events
     }
 
 ## Auto-Login (Remember Me)
-Before testing and this feature, you must enable the required [core server settings]
+Before you can use this feature, you must enable the [required core server settings](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#auto-login-remember-me). With the settings in place, a client can now send a `login()` request with a `rememberMe` bool as true, and the server will make a login key pair that saves to the client's `localStorage`. To make ensure that subsequent visits logs the User in, you must set the `events.autologInit`, `events.autologNoFile`, and  `events.autologFailed` listeners:
+
+    gopherClient.addEventListener(gopherClient.events.autologInit, autologInited);
+    gopherClient.addEventListener(gopherClient.events.autologNoFile, autologNoFile);
+    gopherClient.addEventListener(gopherClient.events.autologFailed, autologFailed);
+    
+    function autologInited(){
+        // Prevent any login tries until either the login, autologNoFile, or autologFailed
+        // listener is triggered.
+    }
+    
+    function autologNoFile(){
+        // The client has no auto-log info stored. Enable the client to login
+    }
+    
+    function autologFailed(){
+        // The client's saved login info either expired, or was compromised
+        // Prompt client to change their password and enable logging in.
+    }
+
+With the "remember me" server settings enabled, `events.autologInit` will always get triggered directly after a successful connection to the server. If the client has not logged in on a previous session, `events.autologNoFile` will get triggered, and the client should be allowed to log in normally. Then on subsequent visits after logging in with "remember me" enabled, the client automatically logs in, triggering the `events.login` listener. Otherwise, if the auto-log errored for some reason, the `events.autologFailed` will trigger.
+
+> **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
