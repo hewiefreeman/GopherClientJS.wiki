@@ -23,3 +23,4 @@ Welcome! Here you will find a whole bunch of useful information on everything fr
    - [Changing Custom Account Info](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#changing-custom-account-info)
    - [Auto-Login (Remember Me)](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#auto-login-remember-me)
    - [Friending](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#friending)
+   - [User Status](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#user-status)
