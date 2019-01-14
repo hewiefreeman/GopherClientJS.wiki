@@ -4,10 +4,10 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - [`disconnect()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Getting-Started#connecting-to-the-server): Disconnects the client from the server
   - [`login()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#login--logout): Logs the client in as a User
   - [`logout()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#login--logout): Logs the client out of a User
-  - `signup()`: Creates a User account
-  - `changePassword()`: Changes the client User's account password
-  - `changeAccountInfo()`: Changes one or more client User's custom account info columns
-  - `deleteAccount()`: Deletes a User account
+  - [`signup()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#creating-accounts): Creates a User account
+  - [`changePassword()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#changing-passwords): Changes the client User's account password
+  - [`changeAccountInfo()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#changing-custom-account-info): Changes one or more client User's custom account info columns
+  - [`deleteAccount()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#deleting-accounts): Deletes a User account
   - [`joinRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#joining-and-leaving): Makes the client User join an existing room
   - [`leaveRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#joining-and-leaving): Makes the client User leave their current room
   - [`createRoom()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#creating-and-deleting): Creates a room
@@ -16,11 +16,11 @@ The `gopherClient.connect()` function is one of many actions the client can send
   - [`revokeInvite()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#sending-revoking-and-receiving-invitations): Revokes a previously sent invite to the client's private room
   - [`chatMessage()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#chat): Sends a chat message to the client User's current room
   - [`privateMessage()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#private): Sends a private message from the client User to another User
-  - `requestFriend()`: Sends a friend request from the client User to another User
-  - `acceptFriend()`: Accepts a friend request to the client User from another User
-  - `declineFriend()`: Declines a friend request to the client User from another User
-  - `removeFriend()`: Removes a friend from the client User's friend list
-  - `changeStatus()`: Changes the client User's status and sends update to their friends
+  - [`requestFriend()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#requesting-accepting-and-declining): Sends a friend request from the client User to another User
+  - [`acceptFriend()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#requesting-accepting-and-declining): Accepts a friend request to the client User from another User
+  - [`declineFriend()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#requesting-accepting-and-declining): Declines a friend request to the client User from another User
+  - [`removeFriend()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#removing): Removes a friend from the client User's friend list
+  - [`changeStatus()`](https://github.com/hewiefreeman/GopherClientJS/wiki/SQL-Authentication#user-status): Changes the client User's status and sends update to their friends
   - [`setUserVariable()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Sets a single client User's variable
   - [`setUserVariables()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Sets multiple client User's variables
   - [`getUserVariable()`](https://github.com/hewiefreeman/GopherClientJS/wiki/Client-Actions#user-variables): Gets a single client User's variable (API retrieves from RAM, **not** server)
