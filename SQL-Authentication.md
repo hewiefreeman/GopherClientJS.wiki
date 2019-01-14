@@ -153,9 +153,9 @@ This retrieves an `Object` that will look similar to:
 
 As you can see, each friend `Object` has a `name`, `requestStatus`, and `status`. The `requestStatus` represents the status of friendship between the two Users and can be one of the following:
 
-  0 - `friendStatusDefs.requested`: The client requested friendship and is awaiting action
-  1 - `friendStatusDefs.pending`: The client needs to accept or decline this friendship
-  2 - `friendStatusDefs.accepted`: The client is friends with this User
+ 0) `friendStatusDefs.requested`: The client requested friendship and is awaiting action
+ 1) `friendStatusDefs.pending`: The client needs to accept or decline this friendship
+ 2) `friendStatusDefs.accepted`: The client is friends with this User
 
 `status` is the User status of the friend, and is always `-1` unless they're an `accepted` friend. Look through [this section]() to learn about User statuses.
 
@@ -246,10 +246,10 @@ The client can change their status with the `changeStatus()` function:
 
 There are four statuses that a User can be (or you can define your own):
 
-  0 - `userStatuses.available`: The friend is available
-  1 - `userStatuses.inGame`: The friend is in a game
-  2 - `userStatuses.idle`: The friend is idle/away
-  3 - `userStatuses.offline`: The friend is offline
+ 0) `userStatuses.available`: The friend is available
+ 1) `userStatuses.inGame`: The friend is in a game
+ 2) `userStatuses.idle`: The friend is idle/away
+ 3) `userStatuses.offline`: The friend is offline
 
 You can get a printable name of a status with the `statusName()` function:
 
