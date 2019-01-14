@@ -134,3 +134,65 @@ With the "remember me" server settings enabled, `events.autologInit` will always
 > **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
 
 ## Friending
+
+### Basics
+Enabling the SQL features automatically makes the friending features available to logged in client Users (with a valid account). When a client User sends a friend request to another User, the receiving User can accept or decline the friend request. During this time, they both will have each other temporarily on their friends lists. When the request is accepted the Users become friends, and when declined the Users are removed from each others friends lists (subsequent requests can still be sent after declining).
+
+You can get the client's friend list with the `getFriends()` function:
+
+    var friends = gopherClient.getFriends();
+
+This retrieves an `Object` that will look similar to:
+
+    friends {
+        "bob": {name: "bob", requestStatus: 1, status: -1},
+        "moe": {name: "moe", requestStatus: 2, status: 3},
+        "ike": {name: "ike", requestStatus: 2, status: 0},
+        // ...
+    }
+
+As you can see, each friend `Object` has a `name`, `requestStatus`, and `status`. The `requestStatus` represents the status of friendship between the two Users and can be one of the following:
+
+  0 - `friendStatusDefs.requested`: The client requested friendship and is awaiting action
+  1 - `friendStatusDefs.pending`: The client needs to accept or decline this friendship
+  2 - `friendStatusDefs.accepted`: The client is friends with this User
+
+`status` is the User status of the friend, and is always `-1` unless they're an `accepted` friend. Look through [this section]() to learn about User statuses.
+
+### Requesting, accepting, and declining
+To send a friend request, use the `requestFriend()` function:
+
+    gopherClient.requestFriend("bill");
+
+`requestFriend()` will trigger an `events.friendRequested` event for the client sending the friend request and an `events.friendRequestReceived` event for the User receiving the friend request:
+
+    gopherClient.addEventListener(gopherClient.events.friendRequested, requestedFriend);
+    gopherClient.addEventListener(gopherClient.events.friendRequestReceived, gotFriendRequest);
+    
+    function requestedFriend(friendName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Sent friend request to '"+friendName+"'");
+        }
+    }
+    
+    function gotFriendRequest(friendName){
+        console.log("Received friend request from '"+friendName+"'")
+    }
+
+After a successful request, both users will have each other on their friends lists in a temporary state. The User sending the request will have the other in their friends list with `requestStatus` as `friendStatusDefs.pending`. The receiving User will have the other in their friends list with `requestStatus` as `friendStatusDefs.requested`.
+
+> **Tip**: Do **not** rely solely on the `events.friendRequestReceived` listener for incoming friend requests! Let's say the other User wasn't online when the client sent a friend request to them. The next time the requested User logs in, they will not get a friend request notice from the server. Instead, the client UI should show all friends in their list with `requestStatus` as `friendStatusDefs.requested` to notify about any incoming friend requests while they were offline.
+
+When a client receives a friend request from another User, they can either accept or decline the request with `acceptFriend()` or `declineFriend()`:
+
+    gopherClient.acceptFriend("bob");
+    gopherClient.declineFriend("bob");
+
+When a client accepts a friend request from another User, an `events.friendAccepted` event will trigger for them. And for the other User who sent the request, they'll receive an `events.friendRequestAccepted` event when the request gets accepted. Similarly, when a client declines a friend request from another User, an `events.friendDeclined` event will trigger for them and the other User who sent the request will receive an `events.friendRemoved` event:
+
+    gopherClient.addEventListener(gopherClient.events.friendAccepted, friendAccepted);
+    gopherClient.addEventListener(gopherClient.events.friendRequestAccepted, gotFriendRequest);
+    gopherClient.addEventListener(gopherClient.events.friendDeclined, requestedFriend);
+    gopherClient.addEventListener(gopherClient.events.friendRemoved, gotFriendRequest);
