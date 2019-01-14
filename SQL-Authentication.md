@@ -192,7 +192,76 @@ When a client receives a friend request from another User, they can either accep
 
 When a client accepts a friend request from another User, an `events.friendAccepted` event will trigger for them. And for the other User who sent the request, they'll receive an `events.friendRequestAccepted` event when the request gets accepted. Similarly, when a client declines a friend request from another User, an `events.friendDeclined` event will trigger for them and the other User who sent the request will receive an `events.friendRemoved` event:
 
-    gopherClient.addEventListener(gopherClient.events.friendAccepted, friendAccepted);
-    gopherClient.addEventListener(gopherClient.events.friendRequestAccepted, gotFriendRequest);
-    gopherClient.addEventListener(gopherClient.events.friendDeclined, requestedFriend);
-    gopherClient.addEventListener(gopherClient.events.friendRemoved, gotFriendRequest);
+    gopherClient.addEventListener(gopherClient.events.friendAccepted, acceptedFriend);
+    gopherClient.addEventListener(gopherClient.events.friendRequestAccepted, friendAcceptedRequest);
+    gopherClient.addEventListener(gopherClient.events.friendDeclined, declinedFriend);
+    gopherClient.addEventListener(gopherClient.events.friendRemoved, friendRemoved);
+    
+    function acceptedFriend(friendName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Accepted '"+friendName+"' as a friend");
+        }
+    }
+    
+    function friendAcceptedRequest(friendName){
+        console.log("'"+friendName+"' accepted your friend request");
+    }
+    
+    function declinedFriend(friendName, error){
+        if(error != null){
+            console.log("Error: [ID - "+error.id+"], [Message - '"+error.m+"']");
+        }else{
+            console.log("Declined '"+friendName+"' as a friend");
+        }
+    }
+    
+    function friendRemoved(friendName){
+        console.log("'"+friendName+"' was removed from your friends list");
+    }
+
+### Removing
+A client can remove a friend from their friends list with the `removeFriend()` function. This will also remove the friend from the other User's friends list and trigger an `events.friendRemoved` for both Users:
+
+    gopherClient.addEventListener(gopherClient.events.friendRemoved, friendRemoved);
+    
+    // Remove "bob" from friends list for both Users
+    gopherClient.removeFriend("bob");
+    
+    function friendRemoved(friendName){
+        // Will trigger on both friended Users
+        console.log("'"+friendName+"' was removed from your friends list");
+    }
+
+> **Tip**: You may have noticed already, but the `events.friendRemoved` event will fire from both a friend request decline and a general friend removal. But don't forget, you can always use a friend's `requestStatus` to tell if they declined the client's request or simply unfriended them.
+
+## User Status
+User statuses don't necessarily tie directly into the SQL features and can be implemented into your own friending mechanisms. The reason I put this section here is because when SQL features are on, User status changes will be broadcasted to all the User's friends. This makes friending an important factor for using User statuses.
+
+The client can change their status with the `changeStatus()` function:
+
+    // Change the client's status to "Idle"
+    gopherClient.changeStatus(gopherClient.userStatuses.idle);
+
+There are four statuses that a User can be (or you can define your own):
+
+  0 - `userStatuses.available`: The friend is available
+  1 - `userStatuses.inGame`: The friend is in a game
+  2 - `userStatuses.idle`: The friend is idle/away
+  3 - `userStatuses.offline`: The friend is offline
+
+You can get a printable name of a status with the `statusName()` function:
+
+    var sName = gopherClient.statusName(userStatuses.inGame);
+    console.log(sName) // prints "In Game"
+
+Changing a client's User status will broadcast an `events.friendStatusChanged` event to all their friends:
+
+    gopherClient.addEventListener(gopherClient.events.friendStatusChanged, friendChangedStatus);
+    
+    function friendChangedStatus(friendName, statusNumber){
+        var statusName = gopherClient.statusName(statusNumber);
+        console.log("'"+friendName+"' changed their status to '"+statusName +"'");
+    }
+
