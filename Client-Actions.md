@@ -140,7 +140,7 @@ gopherClient.deleteRoom("name");
 
 `deleteRoom()` only needs one parameter `roomName` (string), which is the name of the room to delete
 
-> *Note*: A client must be the owner of a room in order to delete it or send/revoke invitations
+> :memo: *Note*: A client must be the owner of a room in order to delete it or send/revoke invitations
 
 You can set event listeners for when the room is either created or deleted with the `events.roomCreate` and `events.roomDelete` listeners:
 
@@ -233,7 +233,7 @@ When a client is logged in as a User and in a room, they can send a chat message
 gopherClient.chatMessage("Hello world!");
 ```
 
-> **Note**: The parameter passed to chat message can be of type `String`, `Object`, or `Array`, and will be received by all Users in the room in the same fashion.
+> :memo: **Note**: The parameter passed to chat message can be of type `String`, `Object`, or `Array`, and will be received by all Users in the room in the same fashion.
 
 The client API for all Users (including the sending User) will then receive the message that you can catch with the `events.chatMessage` listener:
 
@@ -254,7 +254,7 @@ gopherClient.privateMessage("bob", "Yo!");
 
 This send a message to the User named "bob" with the message "Yo!". The sending client will also receive the message from the server after being successfully sent.
 
-> **Note**: The message can be of type `String`, `Object`, or `Array`, and will be received by the User in the same fashion.
+> :memo: **Note**: The message can be of type `String`, `Object`, or `Array`, and will be received by the User in the same fashion.
 
 When a client User receives a private message, it can be captured with the `events.privateMessage` listener:
 
