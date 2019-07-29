@@ -1,6 +1,6 @@
 Before starting with this section, make sure you've [properly set up the server](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#set-up) and have a TLS/SSL connection established to the server when connecting clients.
 
-## Creating accounts
+## :blue_book: Creating accounts
 With the proper server settings in place and an initialized database, clients can create accounts with the `signup()` function:
 
     gopherClient.signup("bob", "password", null);
@@ -21,7 +21,7 @@ Now, when we want to know if the sign up went well or something went wrong, we c
         }
     }
 
-## Deleting Accounts
+## :blue_book: Deleting Accounts
 A client can delete their account while they're logged off with the `deleteAccount()` function:
 
     gopherClient.deleteAccount("bob", "password", null);
@@ -44,7 +44,7 @@ Now, when we want to know if the delete went well or something went wrong, we ca
         }
     }
 
-## Login
+## :blue_book: Login
 A client cannot login with SQL features enabled on the server unless they have an account, or are logging in as a guest. Once a client has created their account, they can supply their User name and password to `login()`:
 
     gopherClient.login("bob", "password", false, false, null);
@@ -64,7 +64,7 @@ If you have a [custom account info column set as the login column](https://githu
 
 The server will look for the account associated with the email "`client@example.com`" on the `email` custom account info column, and log the user "bob" in (assuming they supplied the right password).
 
-## Changing Passwords
+## :blue_book: Changing Passwords
 To change their password, a client must be logged into their account and supply at least a new and the correct old password. This can be done with the `changePassword()` function:
 
     gopherClient.changePassword("old", "new", null);
@@ -87,7 +87,7 @@ To check for a successful password change and catch any errors, just use the `ev
         }
     }
 
-## Changing Custom Account Info
+## :blue_book: Changing Custom Account Info
 To change data in a custom account info column, a client must be logged into their account and supply at least the column data to change, and the correct password for the account. This can be done with the `changeAccountInfo()` function:
 
     gopherClient.changeAccountInfo("password", {email: "newEmail@example.com"});
@@ -108,7 +108,7 @@ To check for a successful info change and catch any errors, just use the `events
         }
     }
 
-## Auto-Login (Remember Me)
+## :blue_book: Auto-Login (Remember Me)
 Before you can use this feature, you must enable the [required core server settings](https://github.com/hewiefreeman/GopherGameServer/wiki/SQL-Features#auto-login-remember-me). With the settings in place, a client can now send a `login()` request with a `rememberMe` bool as true, and the server will make a login key pair that saves to the client's `localStorage`. To make ensure that subsequent visits logs the User in, you must set the `events.autologInit`, `events.autologNoFile`, and  `events.autologFailed` listeners:
 
     gopherClient.addEventListener(gopherClient.events.autologInit, autologInited);
@@ -133,7 +133,7 @@ With the "remember me" server settings enabled, `events.autologInit` will always
 
 > :memo: **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
 
-## Friending
+## :blue_book: Friending
 
 ### Basics
 Enabling the SQL features automatically makes the friending features available to logged in client Users (with a valid account). When a client User sends a friend request to another User, the receiving User can accept or decline the friend request. During this time, they both will have each other temporarily on their friends lists. When the request is accepted the Users become friends, and when declined the Users are removed from each others friends lists (subsequent requests can still be sent after declining).
@@ -236,7 +236,7 @@ A client can remove a friend from their friends list with the `removeFriend()` f
 
 > :memo: **Note*: You may have noticed already, but the `events.friendRemoved` event will fire from both a friend request decline and a general friend removal. But don't forget, you can always use a friend's `requestStatus` to tell if they declined the client's request or simply unfriended them.
 
-## User Status
+## :blue_book: User Status
 User statuses don't necessarily tie directly into the SQL features and can be implemented into your own friending mechanisms. The reason I put this section here is because when SQL features are on, User status changes will be broadcasted to all the User's friends. This makes friending an important factor for using User statuses.
 
 The client can change their status with the `changeStatus()` function:
