@@ -131,7 +131,7 @@ Before you can use this feature, you must enable the [required core server setti
 
 With the "remember me" server settings enabled, `events.autologInit` will always get triggered directly after a successful connection to the server. If the client has not logged in on a previous session, `events.autologNoFile` will get triggered, and the client should be allowed to log in normally. Then on subsequent visits after logging in with "remember me" enabled, the client automatically logs in, triggering the `events.login` listener. Otherwise, if the auto-log errored for some reason, the `events.autologFailed` will trigger.
 
-> **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
+> :memo: **Note**: If the `events.autologFailed` listener triggers, it's either because the client disconnected and disrupted the server when creating a new auto-log key, or the client's keys were compromised. It's best to assume the worst and prompt a password change after an `events.autologFailed` event.
 
 ## Friending
 
@@ -183,7 +183,7 @@ To send a friend request, use the `requestFriend()` function:
 
 After a successful request, both users will have each other on their friends lists in a temporary state. The User sending the request will have the other in their friends list with `requestStatus` as `friendStatusDefs.pending`. The receiving User will have the other in their friends list with `requestStatus` as `friendStatusDefs.requested`.
 
-> **Tip**: Do **not** rely solely on the `events.friendRequestReceived` listener for incoming friend requests! Let's say the other User wasn't online when the client sent a friend request to them. The next time the requested User logs in, they will not get a friend request notice from the server. Instead, the client UI should show all friends in their list with `requestStatus` as `friendStatusDefs.requested` to notify about any incoming friend requests while they were offline.
+> :memo: **Note**: Do **not** rely solely on the `events.friendRequestReceived` listener for incoming friend requests! Let's say the other User wasn't online when the client sent a friend request to them. The next time the requested User logs in, they will not get a friend request notice from the server. Instead, the client UI should show all friends in their list with `requestStatus` set as `friendStatusDefs.requested` to notify about any incoming friend requests while they were offline.
 
 When a client receives a friend request from another User, they can either accept or decline the request with `acceptFriend()` or `declineFriend()`:
 
@@ -234,7 +234,7 @@ A client can remove a friend from their friends list with the `removeFriend()` f
         console.log("'"+friendName+"' was removed from your friends list");
     }
 
-> **Tip**: You may have noticed already, but the `events.friendRemoved` event will fire from both a friend request decline and a general friend removal. But don't forget, you can always use a friend's `requestStatus` to tell if they declined the client's request or simply unfriended them.
+> :memo: **Note*: You may have noticed already, but the `events.friendRemoved` event will fire from both a friend request decline and a general friend removal. But don't forget, you can always use a friend's `requestStatus` to tell if they declined the client's request or simply unfriended them.
 
 ## User Status
 User statuses don't necessarily tie directly into the SQL features and can be implemented into your own friending mechanisms. The reason I put this section here is because when SQL features are on, User status changes will be broadcasted to all the User's friends. This makes friending an important factor for using User statuses.
